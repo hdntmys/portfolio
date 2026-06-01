@@ -1,0 +1,287 @@
+@charset "utf-8";
+/* CSS Document */
+/*about,skills,workの幅*/
+.about-kv-contents,
+.biography-contents,
+.tool-contents,
+.homepage-contents,
+.movie-contents {
+  width: 100%;
+  height: 100%;
+}
+.horizontal-contents {
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient(
+    90deg,
+    rgba(85, 85, 85, 1),
+    rgba(0, 0, 0, 1)
+  );
+}
+/*about,skills,workの最大幅*/
+.about-kv-inner,
+.biography-inner,
+.tool-inner,
+.homepage-inner,
+.movie-inner {
+  max-width: 1240px;
+  max-height: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+  margin-bottom: 30px;
+}
+.horizontal-contents h2 {
+  font-size: 4rem;
+  color: #ffffff;
+  text-align: center;
+  padding-top: 100px;
+}
+.biography-inner h2,
+.tool-inner h2 {
+  font-size: 2.5rem;
+  color: #000;
+  text-align: center;
+  margin-bottom: 30px;
+}
+.about-kv-item {
+  display: block;
+  text-align: center;
+}
+.about-kv-item img {
+  max-width: 100%;
+}
+.about-kv-item img:nth-child(1) {
+  display: none;
+}
+.about-kv-item img:nth-child(2) {
+  width: 300px;
+  height: 400px;
+  background: #000000;
+}
+.about-kv-item img:nth-child(3) {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .about-kv-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .about-kv-item img:nth-child(1) {
+    width: 300px;
+    height: 200px;
+    background: #cbcbcb;
+    display: flex;
+    position: relative;
+    left: 0px;
+  }
+  .about-kv-item img:nth-child(2) {
+    width: 300px;
+    height: 500px;
+    background: #9a9a9a;
+    left: 0px;
+    z-index: 1;
+  }
+  .about-kv-item img:nth-child(3) {
+    width: 300px;
+    height: 300px;
+    background: #3a3a3a;
+    display: flex;
+    position: relative;
+    left: 20px;
+  }
+}
+.biography-item {
+  max-width: 450px;
+  margin: 0 auto;
+  font-size: 1.3rem;
+}
+.biography-text {
+  max-width: 450px;
+  margin: 0 auto;
+  margin-top: 30px;
+  font-size: 1.3rem;
+}
+.biography-item li {
+  margin: 10px 0;
+}
+@media (min-width: 768px) {
+  .biography-item {
+    display: flex;
+    gap: 50px;
+    justify-content: space-between;
+  }
+}
+/*横スクロール*/
+.horizontal-container {
+  width: 100%;
+  height: 200vh; /* スクロール長め */
+}
+.pin_sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-x: clip;
+  view-timeline: --sticky-timeline; /* 画像マスクアニメーション用のタイムラインを定義 */
+}
+.pin_inner {
+  display: flex;
+  gap: 200px;
+  flex-direction: row;
+  align-items: center;
+  width: 300vmax;
+  height: 100%;
+  animation: slide-image linear both;
+  animation-timeline: view();
+  animation-range: contain; /* = contain 0% contain 100% */
+}
+@keyframes slide-image {
+  from {
+    translate: 50vw 0;
+  }
+  to {
+    translate: -1500px 0; /*ここで横幅のばす*/
+  }
+}
+
+@media (min-width: 768px) {
+  @keyframes slide-image {
+    from {
+      translate: 50vw 0;
+    }
+    to {
+      translate: -1000px 0; /*ここで横幅のばす*/
+    }
+  }
+}
+
+.pin_box {
+  /*width: calc(50vw - 100px);*/
+  width: auto;
+  display: flex;
+  color: #ffffff;
+}
+.pin_box ol {
+  display: block;
+  align-items: center;
+}
+.pin_box li img {
+  max-width: 300px;
+  height: 300px;
+  background: #ffffff;
+}
+.pin_box p {
+  text-align: center;
+  color: #ffffff;
+  font-size: 2rem;
+  margin-top: 20px;
+}
+
+.tool-item {
+  width: 300px;
+  margin: 0 auto;
+  margin-bottom: 100px;
+}
+
+.tool-item p {
+  font-size: 1.3rem;
+}
+
+@media (min-width: 768px) {
+  .tool-item {
+    margin-bottom: 0px;
+  }
+}
+
+.tool-item li p {
+  position: relative;
+}
+
+.tool-item li p::before {
+  content: "";
+  position: absolute;
+  background: #000;
+  width: 200px;
+  right: 0;
+  height: 10px;
+  top: calc(50% - 4px);
+}
+
+.tool-item li p::after {
+  content: "";
+  position: absolute;
+  background: #eee;
+  width: 0px;
+  right: 0;
+  height: 10px;
+  top: calc(50% - 4px);
+}
+
+.tool-item li:nth-of-type(3) p::after,
+.tool-item li:nth-of-type(4) p::after,
+.tool-item li:nth-of-type(8) p::after {
+  content: "";
+  position: absolute;
+  background: #eee;
+  width: 50px;
+  right: 0;
+  height: 10px;
+  top: calc(50% - 4px);
+}
+
+.tool-item li:nth-of-type(5) p::after,
+.tool-item li:nth-of-type(6) p::after {
+  content: "";
+  position: absolute;
+  background: #eee;
+  width: 75px;
+  right: 0;
+  height: 10px;
+  top: calc(50% - 4px);
+}
+
+.tool-item li:nth-of-type(7) p::after {
+  content: "";
+  position: absolute;
+  background: #eee;
+  width: 150px;
+  right: 0;
+  height: 10px;
+  top: calc(50% - 4px);
+}
+
+.tool-flex {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .tool-flex {
+    display: flex;
+    justify-content: space-between;
+  }
+  .partition {
+    border-left: 1px solid #000;
+  }
+}
+
+.homepage-item {
+  text-align: center;
+}
+
+.homepage-item h3 {
+  margin-top: 30px;
+  font-size: 2.5rem;
+}
+
+.homepage-item img {
+  width: 600px;
+  object-fit: cover;
+}
+
+.homepage-item p {
+  margin-top: 20px;
+  font-size: 1.5rem;
+  line-height: 2;
+}
